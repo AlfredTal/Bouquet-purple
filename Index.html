@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0fa">
+  <title>A Little Bouquet</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap');
+
+    :root {
+      color-scheme: light;
+      --ink: #392b45;
+      --green: #567b60;
+      --green-light: #789878;
+      --paper: #fcf9fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(231, 211, 243, .78), transparent 38%),
+        radial-gradient(ellipse at 14% 82%, rgba(232, 219, 241, .56), transparent 30%),
+        linear-gradient(145deg, #f8f2fa 0%, #eee4f3 50%, #f8f3f8 100%);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .scene {
+      width: min(100%, 560px);
+      min-height: 720px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 38px;
+      isolation: isolate;
+    }
+
+    .scene::before,
+    .scene::after {
+      position: absolute;
+      z-index: -1;
+      color: rgba(119, 88, 140, .22);
+      font-size: 19px;
+      content: '✳';
+      animation: drift 5s ease-in-out infinite;
+    }
+
+    .scene::before { top: 21%; left: 17%; }
+    .scene::after { top: 34%; right: 16%; font-size: 13px; animation-delay: -2s; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #80688d;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      animation: rise .8s both;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(40px, 11vw, 58px);
+      font-weight: 400;
+      line-height: 1.08;
+      text-align: center;
+      animation: rise .8s .08s both;
+    }
+
+    .bouquet {
+      width: min(100%, 420px);
+      height: 390px;
+      position: relative;
+      margin-top: 12px;
+      animation: rise .9s .18s both;
+    }
+
+    .stems {
+      position: absolute;
+      top: 134px;
+      left: 50%;
+      width: 290px;
+      height: 223px;
+      transform: translateX(-50%);
+    }
+
+    .stem {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 225px;
+      border-radius: 100%;
+      background: linear-gradient(90deg, #4b7056, #789878 60%, #55775d);
+      transform-origin: top center;
+    }
+
+    .leaf {
+      width: 45px;
+      height: 20px;
+      position: absolute;
+      z-index: 1;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(140deg, #91aa88, #5e8064);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.35);
+    }
+
+    .leaf::after {
+      width: 29px;
+      height: 1px;
+      position: absolute;
+      top: 11px;
+      left: 5px;
+      background: rgba(235, 244, 224, .52);
+      content: '';
+      transform: rotate(-17deg);
+    }
+
+    .leaf.left { transform: rotate(28deg); }
+    .leaf.right { border-radius: 0 100% 0 100%; transform: rotate(-28deg); }
+
+    .flower {
+      --petal: #b995d1;
+      --petal-light: #d7bee6;
+      width: 100px;
+      height: 100px;
+      position: absolute;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+      animation: sway 4.5s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+
+    .petal {
+      width: 31px;
+      height: 43px;
+      position: absolute;
+      top: 4px;
+      left: 34.5px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 55% 55% 46% 46%;
+      background: linear-gradient(155deg, var(--petal-light), var(--petal));
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.3), 0 2px 5px rgba(77, 49, 94, .08);
+      transform-origin: 50% 46px;
+    }
+
+    .flower-core {
+      width: 25px;
+      height: 25px;
+      position: absolute;
+      top: 37px;
+      left: 37px;
+      z-index: 2;
+      border: 2px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 34%, #fff1bd, #eab958 72%);
+      box-shadow: 0 2px 6px rgba(92, 63, 54, .16);
+    }
+
+    .wrap {
+      width: 242px;
+      height: 192px;
+      position: absolute;
+      z-index: 2;
+      top: 190px;
+      left: 50%;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 67% 100%, 33% 100%);
+      background: linear-gradient(105deg, #f8f0fa, #e6d5ed 48%, #f3e8f5);
+      filter: drop-shadow(0 9px 8px rgba(73, 48, 85, .12));
+      transform: translateX(-50%);
+    }
+
+    .wrap::before,
+    .wrap::after {
+      width: 2px;
+      height: 210px;
+      position: absolute;
+      top: -9px;
+      background: rgba(184, 151, 196, .36);
+      content: '';
+    }
+
+    .wrap::before { left: 80px; transform: rotate(-13deg); }
+    .wrap::after { right: 80px; transform: rotate(13deg); }
+
+    .ribbon {
+      width: 70px;
+      height: 24px;
+      position: absolute;
+      z-index: 5;
+      top: 268px;
+      left: 50%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #806093, #a281b1 50%, #76588a);
+      box-shadow: 0 3px 6px rgba(70, 43, 82, .18);
+      transform: translateX(-50%);
+    }
+
+    .ribbon::before,
+    .ribbon::after {
+      width: 29px;
+      height: 25px;
+      position: absolute;
+      top: -2px;
+      border: 4px solid #9272a2;
+      border-radius: 50% 50% 45% 45%;
+      content: '';
+    }
+
+    .ribbon::before { left: -21px; transform: rotate(24deg); }
+    .ribbon::after { right: -21px; transform: rotate(-24deg); }
+
+    .ribbon-knot {
+      width: 13px;
+      height: 13px;
+      position: absolute;
+      z-index: 6;
+      top: 273px;
+      left: 50%;
+      border-radius: 50%;
+      background: #b49ac0;
+      transform: translateX(-50%);
+    }
+
+    .caption {
+      margin: 4px 0 0;
+      color: #76617f;
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 19px;
+      animation: rise .8s .3s both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sway {
+      0%, 100% { rotate: -1deg; }
+      50% { rotate: 1.5deg; }
+    }
+
+    @keyframes drift {
+      0%, 100% { translate: 0 0; rotate: 0deg; }
+      50% { translate: 0 -8px; rotate: 12deg; }
+    }
+
+    @media (max-height: 700px) {
+      .scene { min-height: 100vh; padding-block: 22px; }
+      .bouquet { height: 350px; transform: scale(.88); margin-block: -10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <p class="eyebrow">A little something for you</p>
+    <h1>A Little<br>Bouquet</h1>
+
+    <div class="bouquet" role="img" aria-label="A hand-tied bouquet of seven purple flowers with green stems and a lavender ribbon">
+      <div class="stems" id="stems"></div>
+      <div id="flowers"></div>
+      <div class="wrap"></div>
+      <div class="ribbon"></div>
+      <div class="ribbon-knot"></div>
+    </div>
+
+    <p class="caption">Made with love</p>
+  </main>
+  <script>
+    const blooms = [
+      { x: 23, y: 48, tilt: -30, color: '#b892d0', light: '#ddc3ed' },
+      { x: 39, y: 29, tilt: -17, color: '#9870bb', light: '#c4a4dc' },
+      { x: 58, y: 35, tilt: 12, color: '#c3a0d8', light: '#e5cfee' },
+      { x: 77, y: 51, tilt: 29, color: '#a27abe', light: '#d0b4e3' },
+      { x: 32, y: 68, tilt: -18, color: '#a781c5', light: '#d5b9e5' },
+      { x: 51, y: 60, tilt: 2, color: '#c4a1db', light: '#e8d5f1' },
+      { x: 69, y: 72, tilt: 19, color: '#8f68b2', light: '#c0a0d8' }
+    ];
+
+    const flowers = document.querySelector('#flowers');
+    const stems = document.querySelector('#stems');
+
+    blooms.forEach((bloom, index) => {
+      const stem = document.createElement('div');
+      stem.className = 'stem';
+      stem.style.transform = `rotate(${(bloom.x - 50) * 0.6}deg)`;
+      stems.append(stem);
+
+      [
+        { side: 'left', top: 64 + index % 3 * 24, offset: -9 },
+        { side: 'right', top: 105 + index % 2 * 26, offset: 7 }
+      ].forEach((leaf) => {
+        const element = document.createElement('i');
+        element.className = `leaf ${leaf.side}`;
+        element.style.top = `${leaf.top}px`;
+        element.style.left = `calc(50% + ${(bloom.x - 50) * 1.3 + leaf.offset}px)`;
+        stems.append(element);
+      });
+
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.left = `${bloom.x}%`;
+      flower.style.top = `${bloom.y}%`;
+      flower.style.rotate = `${bloom.tilt}deg`;
+      flower.style.animationDelay = `${index * -0.4}s`;
+      flower.style.setProperty('--petal', bloom.color);
+      flower.style.setProperty('--petal-light', bloom.light);
+
+      for (let petal = 0; petal < 8; petal += 1) {
+        const element = document.createElement('i');
+        element.className = 'petal';
+        element.style.rotate = `${petal * 45}deg`;
+        flower.append(element);
+      }
+
+      const center = document.createElement('i');
+      center.className = 'flower-core';
+      flower.append(center);
+      flowers.append(flower);
+    });
+  </script>
+</body>
+</html>
