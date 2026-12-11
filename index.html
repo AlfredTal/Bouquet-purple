@@ -85,50 +85,6 @@
       animation: rise .9s .18s both;
     }
 
-    .stems {
-      position: absolute;
-      top: 134px;
-      left: 50%;
-      width: 290px;
-      height: 223px;
-      transform: translateX(-50%);
-    }
-
-    .stem {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 4px;
-      height: 225px;
-      border-radius: 100%;
-      background: linear-gradient(90deg, #4b7056, #789878 60%, #55775d);
-      transform-origin: top center;
-    }
-
-    .leaf {
-      width: 45px;
-      height: 20px;
-      position: absolute;
-      z-index: 1;
-      border-radius: 100% 0 100% 0;
-      background: linear-gradient(140deg, #91aa88, #5e8064);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,.35);
-    }
-
-    .leaf::after {
-      width: 29px;
-      height: 1px;
-      position: absolute;
-      top: 11px;
-      left: 5px;
-      background: rgba(235, 244, 224, .52);
-      content: '';
-      transform: rotate(-17deg);
-    }
-
-    .leaf.left { transform: rotate(28deg); }
-    .leaf.right { border-radius: 0 100% 0 100%; transform: rotate(-28deg); }
-
     .flower {
       --petal: #b995d1;
       --petal-light: #d7bee6;
@@ -182,7 +138,7 @@
     }
 
     .wrap::before,
-    .wrap::after {
+    .wrap::after{
       width: 2px;
       height: 210px;
       position: absolute;
@@ -191,8 +147,8 @@
       content: '';
     }
 
-    .wrap::before { left: 80px; transform: rotate(-13deg); }
-    .wrap::after { right: 80px; transform: rotate(13deg); }
+    .wrap::before { left: 70px; transform: rotate(-13deg); }
+    .wrap::after { right: 70px; transform: rotate(13deg); }
 
     .ribbon {
       width: 70px;
@@ -268,11 +224,10 @@
 </head>
 <body>
   <main class="scene">
-    <p class="eyebrow">I made a little something for you💜</p>
-    <h1>A Purple<br>Bouquet</h1>
+    <p class="eyebrow">tuff ni bay?</p>
+    <h1>Purple<br>Bouquet</h1>
 
     <div class="bouquet" role="img" aria-label="A hand-tied bouquet of seven purple flowers with green stems and a lavender ribbon">
-      <div class="stems" id="stems"></div>
       <div id="flowers"></div>
       <div class="wrap"></div>
       <div class="ribbon"></div>
@@ -283,40 +238,29 @@
   </main>
   <script>
     const blooms = [
-      { x: 23, y: 48, tilt: -30, color: '#b892d0', light: '#ddc3ed' },
-      { x: 39, y: 29, tilt: -17, color: '#9870bb', light: '#c4a4dc' },
-      { x: 58, y: 35, tilt: 12, color: '#c3a0d8', light: '#e5cfee' },
-      { x: 77, y: 51, tilt: 29, color: '#a27abe', light: '#d0b4e3' },
-      { x: 32, y: 68, tilt: -18, color: '#a781c5', light: '#d5b9e5' },
-      { x: 51, y: 60, tilt: 2, color: '#c4a1db', light: '#e8d5f1' },
-      { x: 69, y: 72, tilt: 19, color: '#8f68b2', light: '#c0a0d8' }
+      { x: 58, y: 50, tilt: -9, size: 1.76, depth: 4, color: '#b892d0', light: '#ddc3ed' },
+      { x: 50, y: 15, tilt: 0, size: 4.84, depth: 4, color: '#9870bb', light: '#c4a4dc' },
+      { x: 40, y: 27, tilt: 0, size: 0.84, depth: 4, color: '#9870bb', light: '#c4a4dc' },
+      { x: 58, y: 25, tilt: -9, size: 0.76, depth: 4, color: '#b892d0', light: '#ddc3ed' },
+      { x: 30, y: 28, tilt: -9, size: 0.76, depth: 3, color: '#b892d0', light: '#ddc3ed' },
+      { x: 50, y: 27, tilt: 0, size: 0.84, depth: 3, color: '#9870bb', light: '#c4a4dc' },
+      { x: 65, y: 30, tilt: 9, size: 0.76, depth: 3, color: '#c3a0d8', light: '#e5cfee' },
+      { x: 23, y: 46, tilt: -14, size: 0.84, depth: 4, color: '#a27abe', light: '#d0b4e3' },
+      { x: 41, y: 46, tilt: -6, size: 0.94, depth: 4, color: '#a781c5', light: '#d5b9e5' },
+      { x: 59, y: 45, tilt: 6, size: 0.94, depth: 4, color: '#c4a1db', light: '#e8d5f1' },
+      { x: 75, y: 46, tilt: 14, size: 0.84, depth: 4, color: '#8f68b2', light: '#c0a0d8' }
     ];
 
     const flowers = document.querySelector('#flowers');
-    const stems = document.querySelector('#stems');
 
     blooms.forEach((bloom, index) => {
-      const stem = document.createElement('div');
-      stem.className = 'stem';
-      stem.style.transform = `rotate(${(bloom.x - 50) * 0.6}deg)`;
-      stems.append(stem);
-
-      [
-        { side: 'left', top: 64 + index % 3 * 24, offset: -9 },
-        { side: 'right', top: 105 + index % 2 * 26, offset: 7 }
-      ].forEach((leaf) => {
-        const element = document.createElement('i');
-        element.className = `leaf ${leaf.side}`;
-        element.style.top = `${leaf.top}px`;
-        element.style.left = `calc(50% + ${(bloom.x - 50) * 1.3 + leaf.offset}px)`;
-        stems.append(element);
-      });
-
       const flower = document.createElement('div');
       flower.className = 'flower';
       flower.style.left = `${bloom.x}%`;
       flower.style.top = `${bloom.y}%`;
       flower.style.rotate = `${bloom.tilt}deg`;
+      flower.style.scale = `${bloom.size}`;
+      flower.style.zIndex = `${bloom.depth}`;
       flower.style.animationDelay = `${index * -0.4}s`;
       flower.style.setProperty('--petal', bloom.color);
       flower.style.setProperty('--petal-light', bloom.light);
